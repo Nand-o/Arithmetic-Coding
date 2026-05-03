@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -109,17 +110,69 @@ export default function ProbabilitySection({
   probabilityTableData,
   chartData,
 }) {
+  const [sortBy, setSortBy] = useState('default');
+
+  // Function to sort data based on selected criteria
+  const getSortedData = () => {
+    const dataCopy = [...probabilityTableData];
+
+    switch (sortBy) {
+      case 'frequency':
+        return dataCopy.sort(
+          (a, b) => b.frequency - a.frequency
+        );
+      case 'probability':
+        return dataCopy.sort(
+          (a, b) => parseFloat(b.probability) - parseFloat(a.probability)
+        );
+      case 'range_low':
+        return dataCopy.sort(
+          (a, b) => parseFloat(b.Range_low) - parseFloat(a.Range_low)
+        );
+      case 'range_high':
+        return dataCopy.sort(
+          (a, b) => parseFloat(b.Range_high) - parseFloat(a.Range_high)
+        );
+      default:
+        return dataCopy; // Keep original order
+    }
+  };
+
+  const sortedData = getSortedData();
+
   return (
     <div className="lg:col-span-2 space-y-8">
       {/* Probability Table */}
       <div className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-green-500">
-        <h2 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
-          <span className="text-green-500 text-2xl mr-2">📊</span>
-          Probability Distribution
-        </h2>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-semibold text-slate-900 flex items-center">
+            <span className="text-green-500 text-2xl mr-2">📊</span>
+            Probability Distribution
+          </h2>
+
+          {characters.length > 0 && (
+            <div className="flex items-center gap-3">
+              <label htmlFor="sort-select" className="text-sm font-semibold text-slate-700">
+                Sort by:
+              </label>
+              <select
+                id="sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="px-4 py-2 border-2 border-slate-300 rounded-lg bg-white text-slate-700 font-medium focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200 cursor-pointer hover:border-slate-400 transition"
+              >
+                <option value="default">Default (A-Z)</option>
+                <option value="frequency">Frequency ↓</option>
+                <option value="probability">P(X) ↓</option>
+                <option value="range_low">Range_low ↓</option>
+                <option value="range_high">Range_high ↓</option>
+              </select>
+            </div>
+          )}
+        </div>
 
         {characters.length > 0 ? (
-          <ProbabilityTable probabilityTableData={probabilityTableData} />
+          <ProbabilityTable probabilityTableData={sortedData} />
         ) : (
           <p className="text-slate-500 text-center py-8 italic">
             Enter text to calculate probabilities

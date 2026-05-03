@@ -1,4 +1,10 @@
-function IntervalLogTable({ intervalLog }) {
+import { useState } from 'react';
+
+function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const paginatedData = intervalLog.slice(startIndex, endIndex);
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
@@ -28,7 +34,7 @@ function IntervalLogTable({ intervalLog }) {
           </tr>
         </thead>
         <tbody>
-          {intervalLog.slice(0, 30).map((row, idx) => (
+          {paginatedData.map((row, idx) => (
             <tr
               key={idx}
               className={`border-b border-slate-200 ${
@@ -64,6 +70,64 @@ function IntervalLogTable({ intervalLog }) {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+function PaginationControls({ currentPage, totalPages, onPageChange }) {
+  return (
+    <div className="flex items-center justify-between mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200">
+      <p className="text-sm font-semibold text-slate-700">
+        Page <span className="text-orange-600">{currentPage}</span> of{' '}
+        <span className="text-orange-600">{totalPages}</span>
+      </p>
+
+      <div className="flex gap-2">
+        <button
+          onClick={() => onPageChange(currentPage - 1)}
+          disabled={currentPage === 1}
+          className="px-4 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 disabled:bg-slate-300 disabled:cursor-not-allowed transition"
+        >
+          ← Previous
+        </button>
+
+        <div className="flex items-center gap-2 px-4">
+          {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+            let pageNum;
+            if (totalPages <= 5) {
+              pageNum = i + 1;
+            } else if (currentPage <= 3) {
+              pageNum = i + 1;
+            } else if (currentPage >= totalPages - 2) {
+              pageNum = totalPages - 4 + i;
+            } else {
+              pageNum = currentPage - 2 + i;
+            }
+
+            return (
+              <button
+                key={pageNum}
+                onClick={() => onPageChange(pageNum)}
+                className={`w-8 h-8 rounded-lg font-semibold transition ${
+                  currentPage === pageNum
+                    ? 'bg-orange-600 text-white'
+                    : 'bg-white border-2 border-orange-300 text-orange-600 hover:bg-orange-50'
+                }`}
+              >
+                {pageNum}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          onClick={() => onPageChange(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className="px-4 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 disabled:bg-slate-300 disabled:cursor-not-allowed transition"
+        >
+          Next →
+        </button>
+      </div>
     </div>
   );
 }
@@ -130,11 +194,30 @@ export default function ResultsSection({
   finalLow,
   finalHigh,
 }) {
+  const ITEMS_PER_PAGE = 50;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(intervalLog.length / ITEMS_PER_PAGE);
+
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+      // Scroll to table when page changes
+      const tableElement = document.getElementById('interval-log-table');
+      if (tableElement) {
+        tableElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   return (
     <>
       {/* Interval Log Section */}
       {characters.length > 0 && (
-        <div className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-orange-500 mb-8">
+        <div
+          id="interval-log-table"
+          className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-orange-500 mb-8"
+        >
           <h2 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
             <span className="text-orange-500 text-2xl mr-2">🔄</span>
             Interval Narrowing Process
@@ -142,15 +225,21 @@ export default function ResultsSection({
 
           <p className="text-sm text-slate-600 mb-4">
             Step-by-step visualization of how the [low, high) interval shrinks as each
-            character is processed:
+            character is processed: (Total: <span className="font-semibold text-orange-600">{intervalLog.length} steps</span>)
           </p>
 
-          <IntervalLogTable intervalLog={intervalLog} />
+          <IntervalLogTable
+            intervalLog={intervalLog}
+            currentPage={currentPage}
+            itemsPerPage={ITEMS_PER_PAGE}
+          />
 
-          {intervalLog.length > 30 && (
-            <p className="text-xs text-slate-500 mt-4 italic">
-              Showing first 30 steps (total: {intervalLog.length} steps)
-            </p>
+          {intervalLog.length > ITEMS_PER_PAGE && (
+            <PaginationControls
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
           )}
         </div>
       )}

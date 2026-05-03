@@ -7,7 +7,7 @@ export default function Footer() {
       </p>
       <p className="footer-text" style={{ marginTop: '0.5rem' }}>
         Dibuat oleh <span style={{ color: 'var(--text-accent)' }}>Ernando Febrian</span> untuk keperluan akademik.
-        Sumber kode tersedia di <a href="https://github.com/nando/arithmetic-coding" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        Sumber kode tersedia di <a href="https://github.com/nand-o/arithmetic-coding" target="_blank" rel="noopener noreferrer">GitHub</a>.
       </p>
     </footer>
   );

@@ -39,12 +39,11 @@ export default function AcademicRangeVisualization({ intervalLog }) {
     return (
         <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg p-8 border-2 border-slate-200 mb-8">
             <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center">
-                <span className="text-blue-600 text-2xl mr-3">📐</span>
-                Graphical Display of Shrinking Ranges
+                Tampilan Grafis Range yang Menyempit
             </h3>
 
             <p className="text-sm text-slate-600 mb-8">
-                Academic visualization showing interval narrowing at key processing steps:
+                Visualisasi akademis menunjukkan penyempitan interval pada langkah pemrosesan kunci:
             </p>
 
             {/* Diagram Container */}
@@ -202,34 +201,34 @@ export default function AcademicRangeVisualization({ intervalLog }) {
             {/* Legend */}
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-                    <h4 className="font-semibold text-blue-900 mb-3 text-sm">📝 How to Read:</h4>
+                    <h4 className="font-semibold text-blue-900 mb-3 text-sm">Cara Membaca:</h4>
                     <ul className="text-sm text-blue-800 space-y-2">
-                        <li>• Each diagram shows one processing step</li>
-                        <li>• Vertical axis represents the value range [0, 1]</li>
-                        <li>• Blue boxes show the active interval [low, high)</li>
-                        <li>• Dashed lines indicate interval narrowing</li>
-                        <li>• Character in the middle shows current symbol</li>
+                        <li>• Setiap diagram menunjukkan satu langkah pemrosesan</li>
+                        <li>• Sumbu vertikal mewakili range nilai [0, 1]</li>
+                        <li>• Kotak biru menunjukkan interval aktif [low, high)</li>
+                        <li>• Garis putus-putus menunjukkan penyempitan interval</li>
+                        <li>• Karakter di tengah menunjukkan simbol saat ini</li>
                     </ul>
                 </div>
 
                 <div className="bg-slate-100 rounded-lg p-4 border border-slate-300">
-                    <h4 className="font-semibold text-slate-900 mb-3 text-sm">🎨 Color Guide:</h4>
+                    <h4 className="font-semibold text-slate-900 mb-3 text-sm">Panduan Warna:</h4>
                     <div className="space-y-2">
                         <div className="flex items-center gap-2">
                             <div className="w-4 h-4 border-2 border-green-600 rounded"></div>
-                            <span className="text-sm text-slate-700">High boundary (top)</span>
+                            <span className="text-sm text-slate-700">Batas High (atas)</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-4 h-4 border-2 border-purple-600 rounded"></div>
-                            <span className="text-sm text-slate-700">Low boundary (bottom)</span>
+                            <span className="text-sm text-slate-700">Batas Low (bawah)</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-4 h-4 border-2 border-blue-600 rounded"></div>
-                            <span className="text-sm text-slate-700">Current interval</span>
+                            <span className="text-sm text-slate-700">Interval saat ini</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className="w-16 h-0.5 border-t-2 border-dashed border-blue-600"></div>
-                            <span className="text-sm text-slate-700">Narrowing indicator</span>
+                            <span className="text-sm text-slate-700">Indikator penyempitan</span>
                         </div>
                     </div>
                 </div>
@@ -238,17 +237,17 @@ export default function AcademicRangeVisualization({ intervalLog }) {
             {/* Statistics */}
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border-2 border-blue-300">
-                    <p className="text-xs text-blue-700 font-semibold mb-2">INITIAL INTERVAL</p>
+                    <p className="text-xs text-blue-700 font-semibold mb-2">INTERVAL AWAL</p>
                     <p className="text-3xl font-bold text-blue-600">[0, 1.0]</p>
                 </div>
                 <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4 border-2 border-orange-300">
-                    <p className="text-xs text-orange-700 font-semibold mb-2">FINAL INTERVAL</p>
+                    <p className="text-xs text-orange-700 font-semibold mb-2">INTERVAL AKHIR</p>
                     <p className="text-lg font-mono text-orange-600">
                         [{parseFloat(intervalLog[intervalLog.length - 1].low).toFixed(5)}, {parseFloat(intervalLog[intervalLog.length - 1].high).toFixed(5)})
                     </p>
                 </div>
                 <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border-2 border-green-300">
-                    <p className="text-xs text-green-700 font-semibold mb-2">COMPRESSION RATIO</p>
+                    <p className="text-xs text-green-700 font-semibold mb-2">RASIO KOMPRESI</p>
                     <p className="text-3xl font-bold text-green-600">
                         {(
                             1 /

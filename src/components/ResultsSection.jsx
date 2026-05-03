@@ -79,7 +79,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
   return (
     <div className="flex items-center justify-between mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#f9f9f9', borderColor: '#EDCE76' }}>
       <p className="text-sm font-semibold" style={{ color: '#465A33' }}>
-        Page <span style={{ color: '#EDCE76' }}>{currentPage}</span> of{' '}
+        Halaman <span style={{ color: '#EDCE76' }}>{currentPage}</span> dari{' '}
         <span style={{ color: '#EDCE76' }}>{totalPages}</span>
       </p>
 
@@ -90,7 +90,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
           className="px-4 py-2 text-white font-semibold rounded-lg disabled:cursor-not-allowed transition"
           style={{ backgroundColor: currentPage === 1 ? '#ccc' : '#465A33' }}
         >
-          ← Previous
+          ← Sebelumnya
         </button>
 
         <div className="flex items-center gap-2 px-4">
@@ -129,7 +129,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
           className="px-4 py-2 text-white font-semibold rounded-lg disabled:cursor-not-allowed transition"
           style={{ backgroundColor: currentPage === totalPages ? '#ccc' : '#465A33' }}
         >
-          Next →
+          Selanjutnya →
         </button>
       </div>
     </div>
@@ -140,13 +140,13 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
   return (
     <div className="rounded-lg shadow-xl p-8" style={{ backgroundColor: '#465A33', border: '4px solid #EDCE76' }}>
       <h2 className="text-2xl font-bold mb-6" style={{ color: '#EDCE76' }}>
-        Final Arithmetic Code Result
+        Hasil Akhir Arithmetic Code
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
           <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
-            FINAL CODE VALUE
+            NILAI CODE AKHIR
           </p>
           <p className="text-4xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
             {finalCode.toFixed(15)}
@@ -155,7 +155,7 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
 
         <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
           <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
-            LOWER BOUND [Low]
+            BATAS BAWAH [Low]
           </p>
           <p className="text-3xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
             {finalLow.toFixed(15)}
@@ -164,7 +164,7 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
 
         <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
           <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
-            UPPER BOUND [High]
+            BATAS ATAS [High]
           </p>
           <p className="text-3xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
             {finalHigh.toFixed(15)}
@@ -174,8 +174,8 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
 
       <div className="mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#EDCE76', borderColor: '#EDCE76', color: '#465A33' }}>
         <p className="text-sm">
-          <span className="font-semibold">Valid Range:</span> The final code value
-          falls within the interval [
+          <span className="font-semibold">Range Valid:</span> Nilai code akhir
+          jatuh dalam interval [
           <span className="font-mono font-semibold">
             {finalLow.toFixed(6)}
           </span>
@@ -223,18 +223,18 @@ export default function ResultsSection({
           style={{ borderLeft: '4px solid #EDCE76' }}
         >
           <h2 className="text-xl font-semibold mb-4" style={{ color: '#465A33' }}>
-            Interval Narrowing Process
+            Proses Penyempitan Interval
           </h2>
 
           <p className="text-sm mb-4" style={{ color: '#465A33' }}>
-            Step-by-step visualization of how the [low, high) interval shrinks as each
-            character is processed: (Total: <span className="font-semibold" style={{ color: '#EDCE76' }}>{intervalLog.length} steps</span>)
+            Visualisasi langkah demi langkah tentang bagaimana interval [low, high) menyempit saat setiap
+            karakter diproses: (Total: <span className="font-semibold" style={{ color: '#EDCE76' }}>{intervalLog.length} langkah</span>)
           </p>
 
           <AcademicRangeVisualization intervalLog={intervalLog} />
 
           <h3 className="text-md font-semibold mt-8 mb-4" style={{ color: '#465A33' }}>
-            Detailed Step-by-Step Log
+            Log Langkah Demi Langkah Detail
           </h3>
 
           <IntervalLogTable

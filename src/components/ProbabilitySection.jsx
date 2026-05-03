@@ -148,13 +148,13 @@ export default function ProbabilitySection({
       <div className="bg-white rounded-lg shadow-lg p-6" style={{ borderLeft: '4px solid #EDCE76' }}>
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold" style={{ color: '#465A33' }}>
-            Probability Distribution
+            Distribusi Probabilitas
           </h2>
 
           {characters.length > 0 && (
             <div className="flex items-center gap-3">
               <label htmlFor="sort-select" className="text-sm font-semibold" style={{ color: '#465A33' }}>
-                Sort by:
+                Urutkan berdasarkan:
               </label>
               <select
                 id="sort-select"
@@ -164,7 +164,7 @@ export default function ProbabilitySection({
                 style={{ borderColor: '#EDCE76', color: '#465A33', '--tw-ring-color': '#EDCE76' }}
               >
                 <option value="default">Default (A-Z)</option>
-                <option value="frequency">Frequency ↓</option>
+                <option value="frequency">Frekuensi ↓</option>
                 <option value="probability">P(X) ↓</option>
                 <option value="range_low">Range_low ↓</option>
                 <option value="range_high">Range_high ↓</option>
@@ -177,7 +177,7 @@ export default function ProbabilitySection({
           <ProbabilityTable probabilityTableData={sortedData} />
         ) : (
           <p className="text-center py-8 italic" style={{ color: '#465A33', opacity: 0.6 }}>
-            Enter text to calculate probabilities
+            Masukkan teks untuk menghitung probabilitas
           </p>
         )}
       </div>
@@ -186,7 +186,7 @@ export default function ProbabilitySection({
       {characters.length > 0 && (
         <div className="bg-white rounded-lg shadow-lg p-6" style={{ borderLeft: '4px solid #EDCE76' }}>
           <h2 className="text-xl font-semibold mb-4" style={{ color: '#465A33' }}>
-            Probability Visualization
+            Visualisasi Probabilitas
           </h2>
 
           <ProbabilityChart chartData={chartData} />

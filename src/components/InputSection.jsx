@@ -2,7 +2,7 @@ export default function InputSection({ input, onInputChange, totalLength, charac
   return (
     <div className="lg:col-span-1 animate-slide-in-left" style={{ animationDelay: '0.1s' }}>
       <div 
-        className="rounded-lg shadow-lg p-6 transition-smooth hover-lift"
+        className="rounded-sm shadow-lg p-6 transition-smooth hover-lift"
         style={{ 
           background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
           borderLeft: '4px solid #EDCE76'
@@ -16,17 +16,17 @@ export default function InputSection({ input, onInputChange, totalLength, charac
           value={input}
           onChange={onInputChange}
           placeholder="Masukkan teks anda (hanya huruf kecil a-z dan spasi)..."
-          className="w-full h-48 p-4 border-2 rounded-lg focus:outline-none focus:ring-2 resize-none font-mono text-sm transition-smooth"
+          className="w-full h-48 p-4 border-2 rounded-sm focus:outline-none focus:ring-2 resize-none font-mono text-sm transition-smooth"
           style={{ 
             borderColor: '#EDCE76',
             '--tw-ring-color': '#EDCE76',
-            backgroundColor: 'white',
+            backgroundColor: '#FDF6E9',
             color: '#465A33'
           }}
         />
 
         <div 
-          className="mt-4 p-4 rounded-lg border transition-smooth"
+          className="mt-4 p-4 rounded-sm border transition-smooth"
           style={{ 
             background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
             borderColor: '#EDCE76',
@@ -48,7 +48,7 @@ export default function InputSection({ input, onInputChange, totalLength, charac
         </div>
 
         <div 
-          className="mt-4 p-3 rounded-lg border text-xs transition-smooth"
+          className="mt-4 p-3 rounded-sm border text-xs transition-smooth"
           style={{ 
             background: 'linear-gradient(135deg, #465A33 0%, #4a6b3a 100%)',
             borderColor: '#EDCE76',

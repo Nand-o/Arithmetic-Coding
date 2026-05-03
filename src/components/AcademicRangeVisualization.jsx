@@ -38,7 +38,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
 
     return (
         <div 
-          className="rounded-lg p-8 border-2 mb-8 transition-smooth animate-scale-in"
+          className="rounded-sm p-8 border-2 mb-8 transition-smooth animate-scale-in"
           style={{ 
             background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
             borderColor: '#EDCE76',
@@ -54,7 +54,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
             </p>
 
             {/* Diagram Container */}
-            <div className="overflow-x-auto rounded-lg p-6 border transition-smooth" style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}>
+            <div className="overflow-x-auto rounded-sm p-6 border transition-smooth" style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}>
                 <div className="flex gap-8 min-w-max pb-4">
                     {keyIntervals.map((intervalIndex) => {
                         const interval = intervalLog[intervalIndex];
@@ -84,7 +84,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                 <svg
                                     width={DIAGRAM_WIDTH + PADDING}
                                     height={DIAGRAM_HEIGHT}
-                                    className="border-2 transition-smooth hover:shadow-lg"
+                                    className="border-2 transition-smooth hover:shadow-lg rounded-sm"
                                     style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}
                                 >
                                     {/* Y-axis */}
@@ -208,10 +208,10 @@ export default function AcademicRangeVisualization({ intervalLog }) {
 
             {/* Legend */}
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md" 
+                <div className="rounded-sm p-4 border-2 transition-smooth hover:shadow-md" 
                   style={{ 
-                    background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
-                    borderColor: '#465A33'
+                    background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+                    borderColor: '#EDCE76'
                   }}>
                     <h4 className="font-semibold mb-3 text-sm transition-smooth" style={{ color: '#465A33' }}>
                         Cara Membaca:
@@ -225,7 +225,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                     </ul>
                 </div>
 
-                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md"
+                <div className="rounded-sm p-4 border-2 transition-smooth hover:shadow-md"
                   style={{ 
                     background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
                     borderColor: '#EDCE76'
@@ -256,7 +256,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
 
             {/* Statistics */}
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
+                <div className="rounded-sm p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
                   style={{ 
                     background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
                     borderColor: '#465A33'
@@ -264,7 +264,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                     <p className="text-xs font-semibold mb-2 transition-smooth" style={{ color: '#465A33' }}>INTERVAL AWAL</p>
                     <p className="text-3xl font-bold transition-smooth" style={{ color: '#465A33' }}>[0, 1.0]</p>
                 </div>
-                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
+                <div className="rounded-sm p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
                   style={{ 
                     background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
                     borderColor: '#EDCE76'
@@ -274,7 +274,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                         [{parseFloat(intervalLog[intervalLog.length - 1].low).toFixed(5)}, {parseFloat(intervalLog[intervalLog.length - 1].high).toFixed(5)})
                     </p>
                 </div>
-                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
+                <div className="rounded-sm p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
                   style={{ 
                     background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
                     borderColor: '#465A33'

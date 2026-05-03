@@ -145,7 +145,7 @@ export default function ProbabilitySection({
     <div className="lg:col-span-2 space-y-8">
       {/* Probability Table */}
       <div 
-        className="rounded-lg shadow-lg p-6 animate-slide-in-right transition-smooth hover-lift"
+        className="rounded-sm shadow-lg p-6 animate-slide-in-right transition-smooth hover-lift"
         style={{ 
           background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
           borderLeft: '4px solid #EDCE76',
@@ -166,7 +166,7 @@ export default function ProbabilitySection({
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 border-2 rounded-lg font-medium focus:outline-none focus:ring-2 cursor-pointer transition-smooth"
+                className="px-4 py-2 border-2 rounded-sm font-medium focus:outline-none focus:ring-2 cursor-pointer transition-smooth"
                 style={{ 
                   background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
                   borderColor: '#EDCE76',
@@ -196,7 +196,7 @@ export default function ProbabilitySection({
       {/* Probability Chart */}
       {characters.length > 0 && (
         <div 
-          className="rounded-lg shadow-lg p-6 animate-scale-in transition-smooth hover-lift"
+          className="rounded-sm shadow-lg p-6 animate-scale-in transition-smooth hover-lift"
           style={{ 
             background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
             borderLeft: '4px solid #EDCE76',

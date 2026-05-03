@@ -77,7 +77,7 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
 
 function PaginationControls({ currentPage, totalPages, onPageChange }) {
   return (
-    <div className="flex items-center justify-between mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}>
+    <div className="flex items-center justify-between mt-6 p-4 rounded-sm border" style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}>
       <p className="text-sm font-semibold" style={{ color: '#465A33' }}>
         Halaman <span style={{ color: '#EDCE76' }}>{currentPage}</span> dari{' '}
         <span style={{ color: '#EDCE76' }}>{totalPages}</span>
@@ -87,7 +87,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="px-4 py-2 text-white font-semibold rounded-lg disabled:cursor-not-allowed transition"
+          className="px-4 py-2 text-white font-semibold rounded-sm disabled:cursor-not-allowed transition"
           style={{ backgroundColor: currentPage === 1 ? '#ccc' : '#465A33' }}
         >
           ← Sebelumnya
@@ -110,7 +110,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
               <button
                 key={pageNum}
                 onClick={() => onPageChange(pageNum)}
-                className="w-8 h-8 rounded-lg font-semibold transition"
+                className="w-8 h-8 rounded-sm font-semibold transition"
                 style={{
                   backgroundColor: currentPage === pageNum ? '#465A33' : '#FDF6E9',
                   color: currentPage === pageNum ? '#EDCE76' : '#465A33',
@@ -126,7 +126,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="px-4 py-2 text-white font-semibold rounded-lg disabled:cursor-not-allowed transition"
+          className="px-4 py-2 text-white font-semibold rounded-sm disabled:cursor-not-allowed transition"
           style={{ backgroundColor: currentPage === totalPages ? '#ccc' : '#465A33' }}
         >
           Selanjutnya →
@@ -139,7 +139,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
 function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
   return (
     <div 
-      className="rounded-lg shadow-xl p-8 transition-smooth hover-lift"
+      className="rounded-sm shadow-xl p-8 transition-smooth hover-lift"
       style={{ 
         background: 'linear-gradient(135deg, #465A33 0%, #4a6b3a 100%)',
         border: '4px solid #EDCE76',
@@ -152,7 +152,7 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div 
-          className="rounded-lg p-6 shadow-md transition-smooth hover-lift"
+          className="rounded-sm p-6 shadow-md transition-smooth hover-lift"
           style={{ 
             background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
             border: '2px solid #EDCE76'
@@ -167,7 +167,7 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
         </div>
 
         <div 
-          className="rounded-lg p-6 shadow-md transition-smooth hover-lift"
+          className="rounded-sm p-6 shadow-md transition-smooth hover-lift"
           style={{ 
             background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
             border: '2px solid #EDCE76'
@@ -182,7 +182,7 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
         </div>
 
         <div 
-          className="rounded-lg p-6 shadow-md transition-smooth hover-lift"
+          className="rounded-sm p-6 shadow-md transition-smooth hover-lift"
           style={{ 
             background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
             border: '2px solid #EDCE76'
@@ -198,7 +198,7 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
       </div>
 
       <div 
-        className="mt-6 p-4 rounded-lg border transition-smooth"
+        className="mt-6 p-4 rounded-sm border transition-smooth"
         style={{ 
           background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
           borderColor: '#EDCE76',
@@ -251,7 +251,7 @@ export default function ResultsSection({
       {characters.length > 0 && (
         <div
           id="interval-log-table"
-          className="rounded-lg shadow-lg p-6 mb-8 animate-fade-in-up transition-smooth hover-lift"
+          className="rounded-sm shadow-lg p-6 mb-8 animate-fade-in-up transition-smooth hover-lift"
           style={{ 
             background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
             borderLeft: '4px solid #EDCE76',
@@ -264,7 +264,7 @@ export default function ResultsSection({
 
           <p className="text-sm mb-4" style={{ color: '#465A33' }}>
             Visualisasi langkah demi langkah tentang bagaimana interval [low, high) menyempit saat setiap
-            karakter diproses: (Total: <span className="font-semibold" style={{ color: '#EDCE76' }}>{intervalLog.length} langkah</span>)
+            karakter diproses: (Total: <span className="font-semibold" style={{ color: '#465A33' }}>{intervalLog.length} langkah</span>)
           </p>
 
           <AcademicRangeVisualization intervalLog={intervalLog} />

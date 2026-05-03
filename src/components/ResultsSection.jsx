@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AcademicRangeVisualization from './AcademicRangeVisualization';
 
 function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -227,6 +228,12 @@ export default function ResultsSection({
             Step-by-step visualization of how the [low, high) interval shrinks as each
             character is processed: (Total: <span className="font-semibold text-orange-600">{intervalLog.length} steps</span>)
           </p>
+
+          <AcademicRangeVisualization intervalLog={intervalLog} />
+
+          <h3 className="text-md font-semibold text-slate-900 mt-8 mb-4">
+            📋 Detailed Step-by-Step Log
+          </h3>
 
           <IntervalLogTable
             intervalLog={intervalLog}

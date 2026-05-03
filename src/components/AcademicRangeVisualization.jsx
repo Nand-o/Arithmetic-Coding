@@ -37,17 +37,24 @@ export default function AcademicRangeVisualization({ intervalLog }) {
     const maxRangeValue = 1.0;
 
     return (
-        <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg p-8 border-2 border-slate-200 mb-8">
-            <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center">
+        <div 
+          className="rounded-lg p-8 border-2 mb-8 transition-smooth animate-scale-in"
+          style={{ 
+            background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+            borderColor: '#EDCE76',
+            boxShadow: '0 10px 30px rgba(70, 90, 51, 0.1)'
+          }}
+        >
+            <h3 className="text-lg font-bold mb-2 transition-smooth" style={{ color: '#465A33' }}>
                 Tampilan Grafis Range yang Menyempit
             </h3>
 
-            <p className="text-sm text-slate-600 mb-8">
+            <p className="text-sm mb-8 transition-smooth" style={{ color: '#465A33' }}>
                 Visualisasi akademis menunjukkan penyempitan interval pada langkah pemrosesan kunci:
             </p>
 
             {/* Diagram Container */}
-            <div className="overflow-x-auto bg-white rounded-lg p-6 border border-slate-300">
+            <div className="overflow-x-auto rounded-lg p-6 border transition-smooth" style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}>
                 <div className="flex gap-8 min-w-max pb-4">
                     {keyIntervals.map((intervalIndex) => {
                         const interval = intervalLog[intervalIndex];
@@ -68,7 +75,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                             >
                                 {/* Range value at top */}
                                 <div className="text-center h-8 flex items-center">
-                                    <span className="text-lg font-bold text-slate-900">
+                                    <span className="text-lg font-bold transition-smooth" style={{ color: '#465A33' }}>
                                         {range.toFixed(4)}
                                     </span>
                                 </div>
@@ -77,7 +84,8 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                 <svg
                                     width={DIAGRAM_WIDTH + PADDING}
                                     height={DIAGRAM_HEIGHT}
-                                    className="border border-slate-400 bg-white"
+                                    className="border-2 transition-smooth hover:shadow-lg"
+                                    style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}
                                 >
                                     {/* Y-axis */}
                                     <line
@@ -85,7 +93,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                         y1={PADDING}
                                         x2={PADDING}
                                         y2={DIAGRAM_HEIGHT - PADDING}
-                                        stroke="#333"
+                                        stroke="#465A33"
                                         strokeWidth="2"
                                     />
 
@@ -95,7 +103,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                         y1={DIAGRAM_HEIGHT - PADDING}
                                         x2={DIAGRAM_WIDTH + PADDING}
                                         y2={DIAGRAM_HEIGHT - PADDING}
-                                        stroke="#333"
+                                        stroke="#465A33"
                                         strokeWidth="2"
                                     />
 
@@ -109,15 +117,15 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                                     y1={y}
                                                     x2={PADDING}
                                                     y2={y}
-                                                    stroke="#666"
+                                                    stroke="#EDCE76"
                                                     strokeWidth="1"
                                                 />
                                                 <text
                                                     x={PADDING - 15}
                                                     y={y + 4}
                                                     fontSize="10"
-                                                    textAnchor="end"
-                                                    className="text-slate-700"
+                                                    fill="#465A33"
+                                                    fontWeight="500"
                                                 >
                                                     {val.toFixed(2)}
                                                 </text>
@@ -132,7 +140,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                         width={40}
                                         height={Math.max(intervalHeight, 5)}
                                         fill="none"
-                                        stroke="#2563eb"
+                                        stroke="#EDCE76"
                                         strokeWidth="2"
                                         strokeDasharray={intervalIndex === 0 ? '0' : '4,4'}
                                     />
@@ -142,8 +150,8 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                         cx={PADDING + 40}
                                         cy={PADDING + (topPos + bottomPos) / 2}
                                         r="18"
-                                        fill="#dbeafe"
-                                        stroke="#2563eb"
+                                        fill="#EDCE76"
+                                        stroke="#465A33"
                                         strokeWidth="2"
                                     />
 
@@ -154,7 +162,7 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                         fontSize="24"
                                         fontWeight="bold"
                                         textAnchor="middle"
-                                        fill="#1d4ed8"
+                                        fill="#465A33"
                                     >
                                         {char}
                                     </text>
@@ -165,32 +173,32 @@ export default function AcademicRangeVisualization({ intervalLog }) {
                                         y1={topPos + PADDING}
                                         x2={PADDING + 15}
                                         y2={topPos + PADDING}
-                                        stroke="#059669"
-                                        strokeWidth="2"
+                                        stroke="#22c55e"
+                                        strokeWidth="3"
                                     />
                                     <line
                                         x1={PADDING + 10}
                                         y1={bottomPos + PADDING}
                                         x2={PADDING + 15}
                                         y2={bottomPos + PADDING}
-                                        stroke="#7c3aed"
-                                        strokeWidth="2"
+                                        stroke="#ef4444"
+                                        strokeWidth="3"
                                     />
                                 </svg>
 
                                 {/* Low and High values at bottom */}
-                                <div className="text-center w-full pt-2 border-t border-slate-300">
-                                    <div className="text-xs font-mono text-slate-700 mb-1">
-                                        <span className="text-green-600">{high.toFixed(4)}</span>
+                                <div className="text-center w-full pt-2 border-t-2 transition-smooth" style={{ borderColor: '#EDCE76' }}>
+                                    <div className="text-xs font-mono mb-1" style={{ color: '#465A33' }}>
+                                        <span style={{ fontWeight: 'bold' }}>{high.toFixed(4)}</span>
                                     </div>
-                                    <div className="text-xs font-mono text-slate-700">
-                                        <span className="text-purple-600">{low.toFixed(4)}</span>
+                                    <div className="text-xs font-mono" style={{ color: '#465A33' }}>
+                                        <span style={{ fontWeight: 'bold' }}>{low.toFixed(4)}</span>
                                     </div>
                                 </div>
 
                                 {/* Step label */}
-                                <div className="text-xs font-semibold text-slate-600 mt-1">
-                                    Step {intervalIndex}
+                                <div className="text-xs font-semibold mt-1 transition-smooth" style={{ color: '#465A33' }}>
+                                    Langkah {intervalIndex}
                                 </div>
                             </div>
                         );
@@ -199,56 +207,80 @@ export default function AcademicRangeVisualization({ intervalLog }) {
             </div>
 
             {/* Legend */}
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-                    <h4 className="font-semibold text-blue-900 mb-3 text-sm">Cara Membaca:</h4>
-                    <ul className="text-sm text-blue-800 space-y-2">
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md" 
+                  style={{ 
+                    background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
+                    borderColor: '#465A33'
+                  }}>
+                    <h4 className="font-semibold mb-3 text-sm transition-smooth" style={{ color: '#465A33' }}>
+                        Cara Membaca:
+                    </h4>
+                    <ul className="text-sm transition-smooth space-y-2" style={{ color: '#465A33' }}>
                         <li>• Setiap diagram menunjukkan satu langkah pemrosesan</li>
                         <li>• Sumbu vertikal mewakili range nilai [0, 1]</li>
-                        <li>• Kotak biru menunjukkan interval aktif [low, high)</li>
+                        <li>• Kotak emas menunjukkan interval aktif [low, high)</li>
                         <li>• Garis putus-putus menunjukkan penyempitan interval</li>
                         <li>• Karakter di tengah menunjukkan simbol saat ini</li>
                     </ul>
                 </div>
 
-                <div className="bg-slate-100 rounded-lg p-4 border border-slate-300">
-                    <h4 className="font-semibold text-slate-900 mb-3 text-sm">Panduan Warna:</h4>
+                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md"
+                  style={{ 
+                    background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+                    borderColor: '#EDCE76'
+                  }}>
+                    <h4 className="font-semibold mb-3 text-sm transition-smooth" style={{ color: '#465A33' }}>
+                        Panduan Warna:
+                    </h4>
                     <div className="space-y-2">
                         <div className="flex items-center gap-2">
-                            <div className="w-4 h-4 border-2 border-green-600 rounded"></div>
-                            <span className="text-sm text-slate-700">Batas High (atas)</span>
+                            <div className="w-4 h-4 border-2 rounded transition-smooth" style={{ borderColor: '#22c55e', backgroundColor: 'rgba(34, 197, 94, 0.1)' }}></div>
+                            <span className="text-sm transition-smooth" style={{ color: '#465A33' }}>Batas High (atas)</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <div className="w-4 h-4 border-2 border-purple-600 rounded"></div>
-                            <span className="text-sm text-slate-700">Batas Low (bawah)</span>
+                            <div className="w-4 h-4 border-2 rounded transition-smooth" style={{ borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)' }}></div>
+                            <span className="text-sm transition-smooth" style={{ color: '#465A33' }}>Batas Low (bawah)</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <div className="w-4 h-4 border-2 border-blue-600 rounded"></div>
-                            <span className="text-sm text-slate-700">Interval saat ini</span>
+                            <div className="w-4 h-4 border-2 rounded transition-smooth" style={{ borderColor: '#EDCE76' }}></div>
+                            <span className="text-sm transition-smooth" style={{ color: '#465A33' }}>Interval saat ini</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <div className="w-16 h-0.5 border-t-2 border-dashed border-blue-600"></div>
-                            <span className="text-sm text-slate-700">Indikator penyempitan</span>
+                            <div className="w-16 h-0.5 border-t-2 border-dashed transition-smooth" style={{ borderColor: '#EDCE76' }}></div>
+                            <span className="text-sm transition-smooth" style={{ color: '#465A33' }}>Indikator penyempitan</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Statistics */}
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border-2 border-blue-300">
-                    <p className="text-xs text-blue-700 font-semibold mb-2">INTERVAL AWAL</p>
-                    <p className="text-3xl font-bold text-blue-600">[0, 1.0]</p>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
+                  style={{ 
+                    background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
+                    borderColor: '#465A33'
+                  }}>
+                    <p className="text-xs font-semibold mb-2 transition-smooth" style={{ color: '#465A33' }}>INTERVAL AWAL</p>
+                    <p className="text-3xl font-bold transition-smooth" style={{ color: '#465A33' }}>[0, 1.0]</p>
                 </div>
-                <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4 border-2 border-orange-300">
-                    <p className="text-xs text-orange-700 font-semibold mb-2">INTERVAL AKHIR</p>
-                    <p className="text-lg font-mono text-orange-600">
+                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
+                  style={{ 
+                    background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+                    borderColor: '#EDCE76'
+                  }}>
+                    <p className="text-xs font-semibold mb-2 transition-smooth" style={{ color: '#465A33' }}>INTERVAL AKHIR</p>
+                    <p className="text-lg font-mono transition-smooth" style={{ color: '#465A33' }}>
                         [{parseFloat(intervalLog[intervalLog.length - 1].low).toFixed(5)}, {parseFloat(intervalLog[intervalLog.length - 1].high).toFixed(5)})
                     </p>
                 </div>
-                <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border-2 border-green-300">
-                    <p className="text-xs text-green-700 font-semibold mb-2">RASIO KOMPRESI</p>
-                    <p className="text-3xl font-bold text-green-600">
+                <div className="rounded-lg p-4 border-2 transition-smooth hover:shadow-md hover:scale-105"
+                  style={{ 
+                    background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
+                    borderColor: '#465A33'
+                  }}>
+                    <p className="text-xs font-semibold mb-2 transition-smooth" style={{ color: '#465A33' }}>RASIO KOMPRESI</p>
+                    <p className="text-3xl font-bold transition-smooth" style={{ color: '#465A33' }}>
                         {(
                             1 /
                             parseFloat(

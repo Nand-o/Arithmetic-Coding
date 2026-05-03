@@ -37,9 +37,8 @@ function ProbabilityTable({ probabilityTableData }) {
           {probabilityTableData.map((row, idx) => (
             <tr
               key={idx}
-              className={`transition ${
-                idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'
-              }`}
+              className="transition"
+              style={{ backgroundColor: idx % 2 === 0 ? '#FDF6E9' : '#F5EEDC' }}
               style={{ borderBottom: '1px solid #EDCE76' }}
             >
               <td className="px-4 py-3">
@@ -145,9 +144,16 @@ export default function ProbabilitySection({
   return (
     <div className="lg:col-span-2 space-y-8">
       {/* Probability Table */}
-      <div className="bg-white rounded-lg shadow-lg p-6" style={{ borderLeft: '4px solid #EDCE76' }}>
+      <div 
+        className="rounded-lg shadow-lg p-6 animate-slide-in-right transition-smooth hover-lift"
+        style={{ 
+          background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+          borderLeft: '4px solid #EDCE76',
+          animationDelay: '0.2s'
+        }}
+      >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold" style={{ color: '#465A33' }}>
+          <h2 className="text-xl font-semibold transition-smooth" style={{ color: '#465A33' }}>
             Distribusi Probabilitas
           </h2>
 
@@ -160,8 +166,13 @@ export default function ProbabilitySection({
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 border-2 rounded-lg bg-white font-medium focus:outline-none focus:ring-2 cursor-pointer transition"
-                style={{ borderColor: '#EDCE76', color: '#465A33', '--tw-ring-color': '#EDCE76' }}
+                className="px-4 py-2 border-2 rounded-lg font-medium focus:outline-none focus:ring-2 cursor-pointer transition-smooth"
+                style={{ 
+                  background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+                  borderColor: '#EDCE76',
+                  color: '#465A33',
+                  '--tw-ring-color': '#EDCE76'
+                }}
               >
                 <option value="default">Default (A-Z)</option>
                 <option value="frequency">Frekuensi ↓</option>
@@ -184,8 +195,15 @@ export default function ProbabilitySection({
 
       {/* Probability Chart */}
       {characters.length > 0 && (
-        <div className="bg-white rounded-lg shadow-lg p-6" style={{ borderLeft: '4px solid #EDCE76' }}>
-          <h2 className="text-xl font-semibold mb-4" style={{ color: '#465A33' }}>
+        <div 
+          className="rounded-lg shadow-lg p-6 animate-scale-in transition-smooth hover-lift"
+          style={{ 
+            background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+            borderLeft: '4px solid #EDCE76',
+            animationDelay: '0.3s'
+          }}
+        >
+          <h2 className="text-xl font-semibold mb-4 transition-smooth" style={{ color: '#465A33' }}>
             Visualisasi Probabilitas
           </h2>
 

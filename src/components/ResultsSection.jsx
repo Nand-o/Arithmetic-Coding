@@ -41,7 +41,7 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
               className="transition"
               style={{ 
                 borderBottom: '1px solid #EDCE76',
-                backgroundColor: row.step === 0 ? '#EDCE76' : (idx % 2 === 0 ? 'white' : '#f9f9f9'),
+                backgroundColor: row.step === 0 ? '#EDCE76' : (idx % 2 === 0 ? '#FDF6E9' : '#F5EEDC'),
                 fontWeight: row.step === 0 ? 'bold' : 'normal',
                 color: row.step === 0 ? '#465A33' : 'inherit'
               }}
@@ -77,7 +77,7 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
 
 function PaginationControls({ currentPage, totalPages, onPageChange }) {
   return (
-    <div className="flex items-center justify-between mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#f9f9f9', borderColor: '#EDCE76' }}>
+    <div className="flex items-center justify-between mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#FDF6E9', borderColor: '#EDCE76' }}>
       <p className="text-sm font-semibold" style={{ color: '#465A33' }}>
         Halaman <span style={{ color: '#EDCE76' }}>{currentPage}</span> dari{' '}
         <span style={{ color: '#EDCE76' }}>{totalPages}</span>
@@ -112,7 +112,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
                 onClick={() => onPageChange(pageNum)}
                 className="w-8 h-8 rounded-lg font-semibold transition"
                 style={{
-                  backgroundColor: currentPage === pageNum ? '#465A33' : 'white',
+                  backgroundColor: currentPage === pageNum ? '#465A33' : '#FDF6E9',
                   color: currentPage === pageNum ? '#EDCE76' : '#465A33',
                   border: `2px solid #EDCE76`,
                 }}
@@ -138,41 +138,73 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
 
 function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
   return (
-    <div className="rounded-lg shadow-xl p-8" style={{ backgroundColor: '#465A33', border: '4px solid #EDCE76' }}>
-      <h2 className="text-2xl font-bold mb-6" style={{ color: '#EDCE76' }}>
+    <div 
+      className="rounded-lg shadow-xl p-8 transition-smooth hover-lift"
+      style={{ 
+        background: 'linear-gradient(135deg, #465A33 0%, #4a6b3a 100%)',
+        border: '4px solid #EDCE76',
+        boxShadow: '0 20px 50px rgba(70, 90, 51, 0.3)'
+      }}
+    >
+      <h2 className="text-2xl font-bold mb-6 transition-smooth" style={{ color: '#EDCE76', textShadow: '0 2px 8px rgba(0,0,0,0.2)' }}>
         Hasil Akhir Arithmetic Code
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
-          <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
+        <div 
+          className="rounded-lg p-6 shadow-md transition-smooth hover-lift"
+          style={{ 
+            background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+            border: '2px solid #EDCE76'
+          }}
+        >
+          <p className="text-sm font-semibold mb-2 transition-smooth" style={{ color: '#465A33' }}>
             NILAI CODE AKHIR
           </p>
-          <p className="text-4xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
+          <p className="text-4xl font-bold font-mono break-all transition-smooth" style={{ color: '#465A33' }}>
             {finalCode.toFixed(15)}
           </p>
         </div>
 
-        <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
-          <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
+        <div 
+          className="rounded-lg p-6 shadow-md transition-smooth hover-lift"
+          style={{ 
+            background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+            border: '2px solid #EDCE76'
+          }}
+        >
+          <p className="text-sm font-semibold mb-2 transition-smooth" style={{ color: '#465A33' }}>
             BATAS BAWAH [Low]
           </p>
-          <p className="text-3xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
+          <p className="text-3xl font-bold font-mono break-all transition-smooth" style={{ color: '#465A33' }}>
             {finalLow.toFixed(15)}
           </p>
         </div>
 
-        <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
-          <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
+        <div 
+          className="rounded-lg p-6 shadow-md transition-smooth hover-lift"
+          style={{ 
+            background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+            border: '2px solid #EDCE76'
+          }}
+        >
+          <p className="text-sm font-semibold mb-2 transition-smooth" style={{ color: '#465A33' }}>
             BATAS ATAS [High]
           </p>
-          <p className="text-3xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
+          <p className="text-3xl font-bold font-mono break-all transition-smooth" style={{ color: '#465A33' }}>
             {finalHigh.toFixed(15)}
           </p>
         </div>
       </div>
 
-      <div className="mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#EDCE76', borderColor: '#EDCE76', color: '#465A33' }}>
+      <div 
+        className="mt-6 p-4 rounded-lg border transition-smooth"
+        style={{ 
+          background: 'linear-gradient(135deg, #EDCE76 0%, #D4B744 100%)',
+          borderColor: '#EDCE76',
+          color: '#465A33'
+        }}
+      >
         <p className="text-sm">
           <span className="font-semibold">Range Valid:</span> Nilai code akhir
           jatuh dalam interval [
@@ -219,10 +251,14 @@ export default function ResultsSection({
       {characters.length > 0 && (
         <div
           id="interval-log-table"
-          className="bg-white rounded-lg shadow-lg p-6 mb-8"
-          style={{ borderLeft: '4px solid #EDCE76' }}
+          className="rounded-lg shadow-lg p-6 mb-8 animate-fade-in-up transition-smooth hover-lift"
+          style={{ 
+            background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
+            borderLeft: '4px solid #EDCE76',
+            animationDelay: '0.4s'
+          }}
         >
-          <h2 className="text-xl font-semibold mb-4" style={{ color: '#465A33' }}>
+          <h2 className="text-xl font-semibold mb-4 transition-smooth" style={{ color: '#465A33' }}>
             Proses Penyempitan Interval
           </h2>
 
@@ -233,7 +269,7 @@ export default function ResultsSection({
 
           <AcademicRangeVisualization intervalLog={intervalLog} />
 
-          <h3 className="text-md font-semibold mt-8 mb-4" style={{ color: '#465A33' }}>
+          <h3 className="text-md font-semibold mt-8 mb-4 transition-smooth" style={{ color: '#465A33' }}>
             Log Langkah Demi Langkah Detail
           </h3>
 
@@ -255,7 +291,9 @@ export default function ResultsSection({
 
       {/* Final Output Section */}
       {finalCode !== null && (
-        <FinalOutputCard finalCode={finalCode} finalLow={finalLow} finalHigh={finalHigh} />
+        <div className="animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+          <FinalOutputCard finalCode={finalCode} finalLow={finalLow} finalHigh={finalHigh} />
+        </div>
       )}
     </>
   );

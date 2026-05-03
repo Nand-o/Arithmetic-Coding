@@ -4,7 +4,12 @@ export default {
     "./src/**/*.{js,jsx}"
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: '#465A33',
+        accent: '#EDCE76',
+      },
+    },
   },
   plugins: [],
 }

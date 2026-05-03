@@ -10,26 +10,26 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
         <thead>
-          <tr className="bg-slate-100 border-b-2 border-slate-300">
-            <th className="px-3 py-2 text-left font-semibold text-slate-700">
+          <tr style={{ backgroundColor: '#465A33' }}>
+            <th className="px-3 py-2 text-left font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
               Step
             </th>
-            <th className="px-3 py-2 text-left font-semibold text-slate-700">
+            <th className="px-3 py-2 text-left font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
               Char
             </th>
-            <th className="px-3 py-2 text-right font-semibold text-slate-700">
+            <th className="px-3 py-2 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
               Range_low
             </th>
-            <th className="px-3 py-2 text-right font-semibold text-slate-700">
+            <th className="px-3 py-2 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
               Range_high
             </th>
-            <th className="px-3 py-2 text-right font-semibold text-slate-700">
+            <th className="px-3 py-2 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
               Low
             </th>
-            <th className="px-3 py-2 text-right font-semibold text-slate-700">
+            <th className="px-3 py-2 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
               High
             </th>
-            <th className="px-3 py-2 text-right font-semibold text-slate-700">
+            <th className="px-3 py-2 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
               Range
             </th>
           </tr>
@@ -38,33 +38,33 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
           {paginatedData.map((row, idx) => (
             <tr
               key={idx}
-              className={`border-b border-slate-200 ${
-                row.step === 0
-                  ? 'bg-blue-50 font-semibold'
-                  : idx % 2 === 0
-                    ? 'bg-white'
-                    : 'bg-slate-50'
-              } hover:bg-yellow-50 transition`}
+              className="transition"
+              style={{ 
+                borderBottom: '1px solid #EDCE76',
+                backgroundColor: row.step === 0 ? '#EDCE76' : (idx % 2 === 0 ? 'white' : '#f9f9f9'),
+                fontWeight: row.step === 0 ? 'bold' : 'normal',
+                color: row.step === 0 ? '#465A33' : 'inherit'
+              }}
             >
-              <td className="px-3 py-2 font-mono text-slate-700">
+              <td className="px-3 py-2 font-mono" style={{ color: row.step === 0 ? '#465A33' : '#465A33' }}>
                 {row.step}
               </td>
-              <td className="px-3 py-2 font-mono font-semibold text-slate-900">
+              <td className="px-3 py-2 font-mono font-semibold" style={{ color: row.step === 0 ? '#465A33' : '#465A33' }}>
                 {row.character === ' ' ? '[sp]' : row.character}
               </td>
-              <td className="px-3 py-2 text-right font-mono text-green-600">
+              <td className="px-3 py-2 text-right font-mono" style={{ color: row.step === 0 ? '#465A33' : '#465A33' }}>
                 {row.Range_low || '-'}
               </td>
-              <td className="px-3 py-2 text-right font-mono text-green-600">
+              <td className="px-3 py-2 text-right font-mono" style={{ color: row.step === 0 ? '#465A33' : '#465A33' }}>
                 {row.Range_high || '-'}
               </td>
-              <td className="px-3 py-2 text-right font-mono text-blue-600">
+              <td className="px-3 py-2 text-right font-mono" style={{ color: row.step === 0 ? '#465A33' : '#465A33' }}>
                 {row.low}
               </td>
-              <td className="px-3 py-2 text-right font-mono text-purple-600">
+              <td className="px-3 py-2 text-right font-mono" style={{ color: row.step === 0 ? '#465A33' : '#465A33' }}>
                 {row.high}
               </td>
-              <td className="px-3 py-2 text-right font-mono text-orange-600 font-semibold">
+              <td className="px-3 py-2 text-right font-mono font-semibold" style={{ color: row.step === 0 ? '#465A33' : '#465A33' }}>
                 {row.range}
               </td>
             </tr>
@@ -77,17 +77,18 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
 
 function PaginationControls({ currentPage, totalPages, onPageChange }) {
   return (
-    <div className="flex items-center justify-between mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200">
-      <p className="text-sm font-semibold text-slate-700">
-        Page <span className="text-orange-600">{currentPage}</span> of{' '}
-        <span className="text-orange-600">{totalPages}</span>
+    <div className="flex items-center justify-between mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#f9f9f9', borderColor: '#EDCE76' }}>
+      <p className="text-sm font-semibold" style={{ color: '#465A33' }}>
+        Page <span style={{ color: '#EDCE76' }}>{currentPage}</span> of{' '}
+        <span style={{ color: '#EDCE76' }}>{totalPages}</span>
       </p>
 
       <div className="flex gap-2">
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="px-4 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 disabled:bg-slate-300 disabled:cursor-not-allowed transition"
+          className="px-4 py-2 text-white font-semibold rounded-lg disabled:cursor-not-allowed transition"
+          style={{ backgroundColor: currentPage === 1 ? '#ccc' : '#465A33' }}
         >
           ← Previous
         </button>
@@ -109,11 +110,12 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
               <button
                 key={pageNum}
                 onClick={() => onPageChange(pageNum)}
-                className={`w-8 h-8 rounded-lg font-semibold transition ${
-                  currentPage === pageNum
-                    ? 'bg-orange-600 text-white'
-                    : 'bg-white border-2 border-orange-300 text-orange-600 hover:bg-orange-50'
-                }`}
+                className="w-8 h-8 rounded-lg font-semibold transition"
+                style={{
+                  backgroundColor: currentPage === pageNum ? '#465A33' : 'white',
+                  color: currentPage === pageNum ? '#EDCE76' : '#465A33',
+                  border: `2px solid #EDCE76`,
+                }}
               >
                 {pageNum}
               </button>
@@ -124,7 +126,8 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="px-4 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 disabled:bg-slate-300 disabled:cursor-not-allowed transition"
+          className="px-4 py-2 text-white font-semibold rounded-lg disabled:cursor-not-allowed transition"
+          style={{ backgroundColor: currentPage === totalPages ? '#ccc' : '#465A33' }}
         >
           Next →
         </button>
@@ -135,50 +138,49 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
 
 function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
   return (
-    <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg shadow-xl p-8 border-l-4 border-blue-500 border-t-4 border-purple-500">
-      <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center">
-        <span className="text-blue-500 text-3xl mr-3">✓</span>
+    <div className="rounded-lg shadow-xl p-8" style={{ backgroundColor: '#465A33', border: '4px solid #EDCE76' }}>
+      <h2 className="text-2xl font-bold mb-6" style={{ color: '#EDCE76' }}>
         Final Arithmetic Code Result
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white rounded-lg p-6 shadow-md border-2 border-blue-200">
-          <p className="text-sm font-semibold text-slate-600 mb-2">
+        <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
+          <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
             FINAL CODE VALUE
           </p>
-          <p className="text-4xl font-bold text-blue-600 font-mono break-all">
+          <p className="text-4xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
             {finalCode.toFixed(15)}
           </p>
         </div>
 
-        <div className="bg-white rounded-lg p-6 shadow-md border-2 border-green-200">
-          <p className="text-sm font-semibold text-slate-600 mb-2">
+        <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
+          <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
             LOWER BOUND [Low]
           </p>
-          <p className="text-3xl font-bold text-green-600 font-mono break-all">
+          <p className="text-3xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
             {finalLow.toFixed(15)}
           </p>
         </div>
 
-        <div className="bg-white rounded-lg p-6 shadow-md border-2 border-purple-200">
-          <p className="text-sm font-semibold text-slate-600 mb-2">
+        <div className="rounded-lg p-6 shadow-md" style={{ backgroundColor: 'white', border: '2px solid #EDCE76' }}>
+          <p className="text-sm font-semibold mb-2" style={{ color: '#465A33' }}>
             UPPER BOUND [High]
           </p>
-          <p className="text-3xl font-bold text-purple-600 font-mono break-all">
+          <p className="text-3xl font-bold font-mono break-all" style={{ color: '#465A33' }}>
             {finalHigh.toFixed(15)}
           </p>
         </div>
       </div>
 
-      <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-300">
-        <p className="text-sm text-slate-700">
+      <div className="mt-6 p-4 rounded-lg border" style={{ backgroundColor: '#EDCE76', borderColor: '#EDCE76', color: '#465A33' }}>
+        <p className="text-sm">
           <span className="font-semibold">Valid Range:</span> The final code value
           falls within the interval [
-          <span className="font-mono font-semibold text-green-600">
+          <span className="font-mono font-semibold">
             {finalLow.toFixed(6)}
           </span>
           ,{' '}
-          <span className="font-mono font-semibold text-purple-600">
+          <span className="font-mono font-semibold">
             {finalHigh.toFixed(6)}
           </span>
           )
@@ -217,22 +219,22 @@ export default function ResultsSection({
       {characters.length > 0 && (
         <div
           id="interval-log-table"
-          className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-orange-500 mb-8"
+          className="bg-white rounded-lg shadow-lg p-6 mb-8"
+          style={{ borderLeft: '4px solid #EDCE76' }}
         >
-          <h2 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
-            <span className="text-orange-500 text-2xl mr-2">🔄</span>
+          <h2 className="text-xl font-semibold mb-4" style={{ color: '#465A33' }}>
             Interval Narrowing Process
           </h2>
 
-          <p className="text-sm text-slate-600 mb-4">
+          <p className="text-sm mb-4" style={{ color: '#465A33' }}>
             Step-by-step visualization of how the [low, high) interval shrinks as each
-            character is processed: (Total: <span className="font-semibold text-orange-600">{intervalLog.length} steps</span>)
+            character is processed: (Total: <span className="font-semibold" style={{ color: '#EDCE76' }}>{intervalLog.length} steps</span>)
           </p>
 
           <AcademicRangeVisualization intervalLog={intervalLog} />
 
-          <h3 className="text-md font-semibold text-slate-900 mt-8 mb-4">
-            📋 Detailed Step-by-Step Log
+          <h3 className="text-md font-semibold mt-8 mb-4" style={{ color: '#465A33' }}>
+            Detailed Step-by-Step Log
           </h3>
 
           <IntervalLogTable

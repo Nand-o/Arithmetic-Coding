@@ -1,16 +1,48 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!--
+      ==========================================================================
+      INDEX.HTML - Halaman HTML Utama (Entry Point)
+      ==========================================================================
+
+      File ini adalah satu-satunya file HTML dalam aplikasi
+      Single Page Application (SPA). React akan me-mount seluruh
+      aplikasi ke dalam elemen div#root.
+
+      STRUKTUR:
+        head:
+          - Meta charset UTF-8 untuk mendukung karakter Unicode
+          - Meta viewport untuk responsivitas di perangkat mobile
+          - Meta description untuk SEO (Search Engine Optimization)
+          - Title halaman yang muncul di tab browser
+          - Preconnect ke Google Fonts untuk mempercepat pemuatan font
+          - Import 3 font: DM Sans, IBM Plex Mono, Source Serif 4
+
+        body:
+          - div#root: Mount point untuk React application
+          - script: Memuat main.jsx sebagai ES module
+    -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Arithmetic Coding Calculator — an interactive visual tool for exploring arithmetic coding principles and probability distributions in information theory." />
     <title>Arithmetic Coding Calculator</title>
+
+    <!-- Preconnect ke Google Fonts untuk mengurangi latency DNS -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Import font:
+         - DM Sans (400, 500): Font body text utama
+         - IBM Plex Mono (400, 500): Font monospace untuk data dan kode
+         - Source Serif 4 (300, 400): Font serif untuk judul halaman -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@300;400&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <!-- Mount point React — seluruh UI aplikasi akan di-render di dalam div ini -->
     <div id="root"></div>
+
+    <!-- Entry point JavaScript — Vite memuat file ini sebagai ES Module -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

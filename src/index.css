@@ -1,72 +1,121 @@
+/**
+ * ============================================================================
+ * INDEX.CSS — Design System & Stylesheet Utama
+ * ============================================================================
+ *
+ * File ini berisi SELURUH styling untuk aplikasi Arithmetic Coding Calculator.
+ * Menggunakan pendekatan design tokens (CSS Custom Properties) untuk konsistensi.
+ *
+ * STRUKTUR FILE:
+ *   1.  CSS Custom Properties (Design Tokens)  — Variabel warna, font, layout
+ *   2.  Reset & Base                           — Reset default browser + base styles
+ *   3.  Layout                                 — Container dan spacing
+ *   4.  Typography                             — Judul, label, monospace values
+ *   5.  Cards / Panels                         — Kartu konten dan kartu featured
+ *   6.  Tables                                 — Styling tabel data
+ *   7.  Tabs                                   — Toggle button group
+ *   8.  Pills / Badges                         — Label kecil berwarna (range low/high)
+ *   9.  Interval Bar                           — Bar visual posisi interval
+ *   10. Textarea / Input                       — Area input teks
+ *   11. Select                                 — Dropdown sorting
+ *   12. Buttons                                — Tombol navigasi dan paginasi
+ *   13. Chart Tooltip                          — Tooltip kustom Recharts
+ *   14. Stat Card                              — Baris statistik (label + value)
+ *   15. Custom Legend                          — Legend kustom untuk grafik
+ *   16. Footer                                 — Styling footer
+ *   17. Scrollbar                              — Custom scrollbar dark theme
+ *   18. Animations                             — Animasi fade-in
+ *   19. Overflow Table                         — Wrapper scroll horizontal tabel
+ *   20. Responsive                             — Media query untuk layar kecil
+ *
+ * TEMA WARNA:
+ *   Menggunakan tema gelap (dark mode) dengan palet warna:
+ *   - Background: hitam sangat gelap (#0d0d0d → #1a1a1a)
+ *   - Teks:       abu-abu terang (#e0e0e0) dengan variasi sekunder/faint
+ *   - Aksen:      hijau mint (#4ade9a) untuk highlight dan nilai penting
+ *   - Chart:      7 warna kategorikal untuk bar chart
+ *
+ * TIPOGRAFI:
+ *   - DM Sans:         Font utama untuk body text
+ *   - IBM Plex Mono:   Font monospace untuk data, kode, dan label teknis
+ *   - Source Serif 4:  Font serif untuk judul utama (kesan akademis)
+ */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ============================================================
    CSS CUSTOM PROPERTIES — DESIGN TOKENS
+   ────────────────────────────────────────────────────────────
+   Variabel global yang mengontrol seluruh tampilan aplikasi.
+   Mengubah nilai di sini akan mempengaruhi seluruh komponen.
    ============================================================ */
 :root {
-  /* Background colors */
-  --bg-page:        #0d0d0d;
-  --bg-card:        #141414;
-  --bg-surface:     #1a1a1a;
-  --bg-row-hover:   #1e1e1e;
+  /* Warna latar belakang — gradasi gelap dari paling gelap ke agak terang */
+  --bg-page:        #0d0d0d;  /* Latar belakang halaman utama */
+  --bg-card:        #141414;  /* Latar belakang kartu/panel */
+  --bg-surface:     #1a1a1a;  /* Latar belakang elemen di atas kartu */
+  --bg-row-hover:   #1e1e1e;  /* Latar belakang saat baris di-hover */
 
-  /* Border colors */
-  --border-default: #2a2a2a;
-  --border-emphasis: #333333;
+  /* Warna border — garis pembatas antar elemen */
+  --border-default: #2a2a2a;  /* Border standar */
+  --border-emphasis: #333333; /* Border dengan penekanan lebih kuat */
 
-  /* Text colors */
-  --text-primary:   #e0e0e0;
-  --text-secondary: #888888;
-  --text-faint:     #555555;
-  --text-accent:    #4ade9a;
+  /* Warna teks — hierarki visual dari terang ke redup */
+  --text-primary:   #e0e0e0;  /* Teks utama (paling terang) */
+  --text-secondary: #888888;  /* Teks sekunder (abu-abu sedang) */
+  --text-faint:     #555555;  /* Teks redup (label, metadata) */
+  --text-accent:    #4ade9a;  /* Warna aksen hijau mint (highlight) */
 
-  /* Chart bar colors (categorical) */
-  --chart-1: #4ade9a;
-  --chart-2: #3b82f6;
-  --chart-3: #f97316;
-  --chart-4: #8b5cf6;
-  --chart-5: #f59e0b;
-  --chart-6: #ec4899;
-  --chart-7: #06b6d4;
+  /* Warna bar chart — 7 warna kategorikal untuk membedakan karakter */
+  --chart-1: #4ade9a;  /* Hijau mint */
+  --chart-2: #3b82f6;  /* Biru */
+  --chart-3: #f97316;  /* Oranye */
+  --chart-4: #8b5cf6;  /* Ungu */
+  --chart-5: #f59e0b;  /* Kuning */
+  --chart-6: #ec4899;  /* Pink */
+  --chart-7: #06b6d4;  /* Cyan */
 
-  /* Range pill colors */
-  --pill-low-bg:    #1e3a5f;
-  --pill-low-text:  #60a5fa;
-  --pill-high-bg:   #3b1a0e;
-  --pill-high-text: #f97316;
+  /* Warna pill untuk Range Low dan Range High */
+  --pill-low-bg:    #1e3a5f;  /* Latar belakang pill Low (biru gelap) */
+  --pill-low-text:  #60a5fa;  /* Teks pill Low (biru terang) */
+  --pill-high-bg:   #3b1a0e;  /* Latar belakang pill High (oranye gelap) */
+  --pill-high-text: #f97316;  /* Teks pill High (oranye terang) */
 
-  /* Typography */
-  --font-body:    'DM Sans', sans-serif;
-  --font-mono:    'IBM Plex Mono', monospace;
-  --font-display: 'Source Serif 4', serif;
+  /* Tipografi — 3 keluarga font untuk tujuan berbeda */
+  --font-body:    'DM Sans', sans-serif;         /* Font body text utama */
+  --font-mono:    'IBM Plex Mono', monospace;     /* Font monospace untuk data/kode */
+  --font-display: 'Source Serif 4', serif;        /* Font serif untuk judul */
 
-  /* Layout */
-  --max-width:    860px;
-  --radius-pill:  4px;
-  --radius-panel: 8px;
-  --radius-featured: 12px;
+  /* Layout — ukuran dan border-radius global */
+  --max-width:    860px;   /* Lebar maksimum konten halaman */
+  --radius-pill:  4px;     /* Border-radius untuk pill/badge */
+  --radius-panel: 8px;     /* Border-radius untuk panel/kartu */
+  --radius-featured: 12px; /* Border-radius untuk kartu featured */
 }
 
 
 /* ============================================================
    RESET & BASE
+   ────────────────────────────────────────────────────────────
+   Reset bawaan browser dan styling dasar untuk seluruh halaman.
+   Menghilangkan margin/padding default dan menerapkan box-sizing.
    ============================================================ */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+  box-sizing: border-box; /* Agar padding tidak menambah ukuran elemen */
 }
 
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: var(--font-body);
+  font-family: var(--font-body);      /* DM Sans sebagai font default */
   font-size: 14px;
   font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;    /* Anti-aliasing untuk Chrome/Safari */
+  -moz-osx-font-smoothing: grayscale;     /* Anti-aliasing untuk Firefox */
   line-height: 1.6;
 }
 

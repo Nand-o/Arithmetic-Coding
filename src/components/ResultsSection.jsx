@@ -1,8 +1,48 @@
+/**
+ * ============================================================================
+ * RESULTS SECTION — Komponen Bagian Hasil Encoding
+ * ============================================================================
+ *
+ * Komponen ini menampilkan hasil proses Arithmetic Coding, meliputi:
+ *   1. Log penyempitan interval (tabel langkah demi langkah)
+ *   2. Visualisasi interval (diagram SVG interaktif)
+ *   3. Hasil akhir: kode final, batas low/high, dan bar interval
+ *
+ * SUB-KOMPONEN:
+ *   - IntervalLogTable:   Tabel log proses penyempitan interval dengan paginasi
+ *   - PaginationControls: Kontrol navigasi halaman untuk tabel log
+ *   - FinalOutputCard:    Kartu hasil akhir berisi kode, interval, dan bar visual
+ *   - ResultsSection:     Komponen utama yang menggabungkan semuanya
+ *
+ * SECTION HANYA MUNCUL jika ada data (characters.length > 0 dan finalCode !== null)
+ */
+
 import { useState } from 'react';
 import AcademicRangeVisualization from './AcademicRangeVisualization';
 
 /* ── Interval Log Table ─────────────────────────────────── */
+/**
+ * Komponen tabel log penyempitan interval.
+ *
+ * Menampilkan detail setiap langkah proses Arithmetic Coding:
+ *   - Step:       Nomor langkah (0 = awal, 1+ = proses karakter)
+ *   - Char:       Karakter yang diproses pada langkah ini
+ *   - Range Low:  Batas bawah interval kumulatif karakter
+ *   - Range High: Batas atas interval kumulatif karakter
+ *   - Low:        Batas bawah interval kerja saat ini
+ *   - High:       Batas atas interval kerja saat ini
+ *   - Range:      Lebar interval kerja (high - low)
+ *
+ * Mendukung paginasi untuk menangani string input yang panjang.
+ *
+ * @param {Object} props
+ * @param {Array<Object>} props.intervalLog   - Array log setiap langkah encoding
+ * @param {number}        props.currentPage   - Halaman tabel saat ini (1-indexed)
+ * @param {number}        props.itemsPerPage  - Jumlah baris per halaman
+ * @returns {JSX.Element} Tabel HTML dengan data interval
+ */
 function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
+  // Hitung indeks awal dan akhir untuk data halaman saat ini
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedData = intervalLog.slice(startIndex, endIndex);
@@ -27,28 +67,35 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
               key={idx}
               className={row.step === 0 ? 'row-highlight' : ''}
             >
+              {/* Nomor langkah */}
               <td style={{ color: 'var(--text-faint)' }}>{row.step}</td>
+              {/* Karakter yang diproses (spasi ditampilkan sebagai ␣) */}
               <td>
                 <span className="pill pill-accent" style={{ fontWeight: 500 }}>
                   {row.character === ' ' ? '␣' : row.character}
                 </span>
               </td>
+              {/* Range Low kumulatif karakter (pill biru) */}
               <td className="text-right">
                 {row.Range_low
                   ? <span className="pill pill-low">{row.Range_low}</span>
                   : <span style={{ color: 'var(--text-faint)' }}>—</span>}
               </td>
+              {/* Range High kumulatif karakter (pill oranye) */}
               <td className="text-right">
                 {row.Range_high
                   ? <span className="pill pill-high">{row.Range_high}</span>
                   : <span style={{ color: 'var(--text-faint)' }}>—</span>}
               </td>
+              {/* Batas bawah interval kerja saat ini */}
               <td className="text-right" style={{ color: 'var(--text-accent)' }}>
                 {row.low}
               </td>
+              {/* Batas atas interval kerja saat ini */}
               <td className="text-right" style={{ color: 'var(--text-accent)' }}>
                 {row.high}
               </td>
+              {/* Lebar interval (high - low) */}
               <td className="text-right" style={{ color: 'var(--text-secondary)' }}>
                 {row.range}
               </td>
@@ -61,6 +108,25 @@ function IntervalLogTable({ intervalLog, currentPage, itemsPerPage }) {
 }
 
 /* ── Pagination ─────────────────────────────────────────── */
+/**
+ * Komponen kontrol paginasi (navigasi halaman).
+ *
+ * Menampilkan tombol Previous, Next, dan hingga 5 nomor halaman.
+ * Menggunakan logika sliding window untuk menampilkan nomor halaman
+ * yang relevan ketika total halaman lebih dari 5.
+ *
+ * LOGIKA SLIDING WINDOW:
+ *   - Jika total ≤ 5:           Tampilkan semua halaman [1, 2, 3, 4, 5]
+ *   - Jika halaman aktif ≤ 3:   Tampilkan [1, 2, 3, 4, 5]
+ *   - Jika halaman aktif ≥ N-2: Tampilkan 5 halaman terakhir
+ *   - Selainnya:                 Tampilkan [aktif-2, ..., aktif+2]
+ *
+ * @param {Object} props
+ * @param {number}   props.currentPage  - Halaman yang sedang aktif
+ * @param {number}   props.totalPages   - Total jumlah halaman
+ * @param {Function} props.onPageChange - Callback saat halaman berubah
+ * @returns {JSX.Element} Baris kontrol paginasi
+ */
 function PaginationControls({ currentPage, totalPages, onPageChange }) {
   return (
     <div style={{
@@ -70,11 +136,13 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
       marginTop: '0.75rem',
       padding: '0.5rem 0',
     }}>
+      {/* Info halaman saat ini */}
       <span className="small-metadata">
         Halaman {currentPage} dari {totalPages}
       </span>
 
       <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+        {/* Tombol halaman sebelumnya */}
         <button
           className="btn"
           onClick={() => onPageChange(currentPage - 1)}
@@ -83,6 +151,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
           ←
         </button>
 
+        {/* Nomor-nomor halaman (sliding window, max 5 terlihat) */}
         {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
           let pageNum;
           if (totalPages <= 5) {
@@ -106,6 +175,7 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
           );
         })}
 
+        {/* Tombol halaman berikutnya */}
         <button
           className="btn"
           onClick={() => onPageChange(currentPage + 1)}
@@ -119,10 +189,30 @@ function PaginationControls({ currentPage, totalPages, onPageChange }) {
 }
 
 /* ── Final Output Card ──────────────────────────────────── */
+/**
+ * Komponen kartu hasil akhir Arithmetic Coding.
+ *
+ * Menampilkan informasi final dari proses encoding:
+ *   - Kode akhir (titik tengah interval final) dengan presisi 15 desimal
+ *   - Interval [low, high) dalam format notasi matematika
+ *   - Bar visual yang menunjukkan posisi interval dalam [0, 1)
+ *   - Detail batas bawah (low) dan batas atas (high)
+ *
+ * BAR VISUAL:
+ *   Bar menunjukkan secara proporsional di mana interval final berada
+ *   dalam rentang [0, 1). Lebar bar = (high - low) × 100%,
+ *   dan posisinya = low × 100% dari kiri.
+ *
+ * @param {Object} props
+ * @param {number} props.finalCode - Kode akhir (titik tengah interval)
+ * @param {number} props.finalLow  - Batas bawah interval akhir
+ * @param {number} props.finalHigh - Batas atas interval akhir
+ * @returns {JSX.Element} Kartu hasil akhir dengan styling premium
+ */
 function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
   return (
     <div className="card-featured">
-      {/* Label */}
+      {/* Label bagian */}
       <div style={{
         fontFamily: 'var(--font-mono)',
         fontSize: '10px',
@@ -134,17 +224,17 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
         Hasil Akhir Arithmetic Code
       </div>
 
-      {/* Main value */}
+      {/* Nilai kode akhir — elemen visual utama */}
       <div className="large-code-value" style={{ marginBottom: '1rem' }}>
         {finalCode.toFixed(15)}
       </div>
 
-      {/* Sub-text interval */}
+      {/* Notasi interval matematika */}
       <div className="small-metadata">
         interval [ {finalLow.toFixed(6)} , {finalHigh.toFixed(6)} )
       </div>
 
-      {/* Interval bar */}
+      {/* Bar visual posisi interval dalam [0, 1) */}
       <div style={{ marginTop: '1rem' }}>
         <div className="interval-bar-track">
           <div
@@ -157,13 +247,14 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
         </div>
       </div>
 
-      {/* Low / High detail row */}
+      {/* Detail batas bawah dan atas dalam grid 2 kolom */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
         gap: '1rem',
         marginTop: '1rem',
       }}>
+        {/* Batas Bawah (Low) */}
         <div>
           <div style={{
             fontFamily: 'var(--font-mono)',
@@ -184,6 +275,7 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
             {finalLow.toFixed(15)}
           </div>
         </div>
+        {/* Batas Atas (High) */}
         <div>
           <div style={{
             fontFamily: 'var(--font-mono)',
@@ -210,6 +302,29 @@ function FinalOutputCard({ finalCode, finalLow, finalHigh }) {
 }
 
 /* ── Main Results Section ───────────────────────────────── */
+/**
+ * Komponen utama bagian hasil (Results Section).
+ *
+ * Mengelola dua section utama:
+ *   1. Proses Penyempitan Interval — log tabel + visualisasi diagram
+ *   2. Hasil Akhir — kartu kode final dengan detail interval
+ *
+ * STATE:
+ *   - currentPage: Halaman tabel log saat ini (untuk paginasi)
+ *   - activeTab:   Tab aktif di section interval ('table' atau 'visualizer')
+ *
+ * PAGINASI:
+ *   Tabel log dipaginasi dengan 50 item per halaman (ITEMS_PER_PAGE).
+ *   Saat berpindah halaman, halaman otomatis di-scroll ke atas section.
+ *
+ * @param {Object} props
+ * @param {string[]}      props.characters   - Daftar karakter unik
+ * @param {Array<Object>} props.intervalLog  - Log langkah penyempitan interval
+ * @param {number|null}   props.finalCode    - Kode akhir arithmetic coding
+ * @param {number}        props.finalLow     - Batas bawah interval akhir
+ * @param {number}        props.finalHigh    - Batas atas interval akhir
+ * @returns {JSX.Element} Fragment berisi section interval dan section hasil akhir
+ */
 export default function ResultsSection({
   characters,
   intervalLog,
@@ -217,15 +332,30 @@ export default function ResultsSection({
   finalLow,
   finalHigh,
 }) {
+  /** Jumlah baris tabel per halaman */
   const ITEMS_PER_PAGE = 50;
+
+  /** @type {[number, Function]} Halaman tabel saat ini */
   const [currentPage, setCurrentPage] = useState(1);
+
+  /** @type {[string, Function]} Tab aktif: 'table' atau 'visualizer' */
   const [activeTab, setActiveTab] = useState('table');
 
+  /** Total halaman berdasarkan jumlah data dan item per halaman */
   const totalPages = Math.ceil(intervalLog.length / ITEMS_PER_PAGE);
 
+  /**
+   * Handler untuk perubahan halaman pada paginasi.
+   *
+   * Memvalidasi bahwa halaman baru berada dalam rentang valid [1, totalPages],
+   * lalu mengupdate state dan melakukan smooth scroll ke atas section.
+   *
+   * @param {number} newPage - Nomor halaman yang dituju
+   */
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       setCurrentPage(newPage);
+      // Scroll halus ke bagian atas section interval log
       const el = document.getElementById('interval-log-section');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -233,7 +363,10 @@ export default function ResultsSection({
 
   return (
     <>
-      {/* Interval Log Section */}
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 1: Log Penyempitan Interval
+          Hanya ditampilkan jika ada karakter (input tidak kosong)
+          ═══════════════════════════════════════════════════════════ */}
       {characters.length > 0 && (
         <section
           id="interval-log-section"
@@ -244,6 +377,7 @@ export default function ResultsSection({
           </div>
 
           <div className="card">
+            {/* Deskripsi section */}
             <p style={{
               fontFamily: 'var(--font-body)',
               fontSize: '14px',
@@ -257,7 +391,7 @@ export default function ResultsSection({
               </span>
             </p>
 
-            {/* Tabs */}
+            {/* Tab toggle: Table View / Interval Visualizer */}
             <div style={{ marginBottom: '1rem' }}>
               <div className="tab-group">
                 <button
@@ -277,6 +411,7 @@ export default function ResultsSection({
               </div>
             </div>
 
+            {/* Konten: tabel log ATAU visualisasi interval */}
             {activeTab === 'table' ? (
               <>
                 <IntervalLogTable
@@ -284,6 +419,7 @@ export default function ResultsSection({
                   currentPage={currentPage}
                   itemsPerPage={ITEMS_PER_PAGE}
                 />
+                {/* Kontrol paginasi — hanya muncul jika data melebihi 1 halaman */}
                 {intervalLog.length > ITEMS_PER_PAGE && (
                   <PaginationControls
                     currentPage={currentPage}
@@ -299,7 +435,10 @@ export default function ResultsSection({
         </section>
       )}
 
-      {/* Final Output Section */}
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 2: Hasil Akhir Arithmetic Code
+          Hanya ditampilkan jika finalCode sudah dihitung (bukan null)
+          ═══════════════════════════════════════════════════════════ */}
       {finalCode !== null && (
         <section className="section-gap animate-in animate-in-delay-4">
           <div className="section-label">

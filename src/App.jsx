@@ -50,76 +50,31 @@ export default function App() {
   }));
 
   return (
-    <div 
-      className="min-h-screen p-8"
-      style={{
-        background: 'linear-gradient(135deg, #465A33 0%, #465A33 40%, #4a6b3a 100%)',
-        position: 'relative',
-        overflow: 'hidden'
-      }}
-    >
-      {/* Animated background elements */}
-      <div 
-        style={{
-          position: 'absolute',
-          top: '-50%',
-          right: '-10%',
-          width: '600px',
-          height: '600px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(237, 206, 118, 0.1) 0%, transparent 70%)',
-          animation: 'float 20s ease-in-out infinite'
-        }}
-      ></div>
-      <div 
-        style={{
-          position: 'absolute',
-          bottom: '-50%',
-          left: '-10%',
-          width: '600px',
-          height: '600px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(253, 246, 233, 0.05) 0%, transparent 70%)',
-          animation: 'float 25s ease-in-out infinite reverse'
-        }}
-      ></div>
+    <div className="page-container">
+      <Header />
 
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(30px); }
-        }
-      `}</style>
+      <InputSection
+        input={input}
+        onInputChange={handleInputChange}
+        totalLength={totalLength}
+        characters={characters}
+      />
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <Header />
+      <ProbabilitySection
+        characters={characters}
+        probabilityTableData={probabilityTableData}
+        chartData={chartData}
+      />
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-          <InputSection
-            input={input}
-            onInputChange={handleInputChange}
-            totalLength={totalLength}
-            characters={characters}
-          />
+      <ResultsSection
+        characters={characters}
+        intervalLog={intervalLog}
+        finalCode={finalCode}
+        finalLow={finalLow}
+        finalHigh={finalHigh}
+      />
 
-          <ProbabilitySection
-            characters={characters}
-            probabilityTableData={probabilityTableData}
-            chartData={chartData}
-          />
-        </div>
-
-        <ResultsSection
-          characters={characters}
-          intervalLog={intervalLog}
-          finalCode={finalCode}
-          finalLow={finalLow}
-          finalHigh={finalHigh}
-        />
-
-        <Footer />
-      </div>
+      <Footer />
     </div>
   );
 }

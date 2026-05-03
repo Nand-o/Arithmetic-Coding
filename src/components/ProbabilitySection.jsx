@@ -6,57 +6,77 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   ResponsiveContainer,
+  Cell,
 } from 'recharts';
 
+const CHART_COLORS = [
+  '#4ade9a', '#3b82f6', '#f97316', '#8b5cf6',
+  '#f59e0b', '#ec4899', '#06b6d4',
+];
+
+function getChartColor(index) {
+  return CHART_COLORS[index % CHART_COLORS.length];
+}
+
+/* ── Custom Tooltip ─────────────────────────────────────── */
+function CustomTooltip({ active, payload, label }) {
+  if (!active || !payload || !payload.length) return null;
+  return (
+    <div style={{
+      background: '#1e1e1e',
+      border: '1px solid #333',
+      borderRadius: '6px',
+      padding: '0.5rem 0.75rem',
+    }}>
+      <p style={{
+        fontFamily: 'var(--font-mono)',
+        fontSize: '11px',
+        color: '#888',
+        marginBottom: '4px',
+      }}>
+        {label}
+      </p>
+      <p style={{
+        fontFamily: 'var(--font-mono)',
+        fontSize: '13px',
+        color: '#e0e0e0',
+      }}>
+        {payload[0].value.toFixed(6)}
+      </p>
+    </div>
+  );
+}
+
+/* ── Probability Table ──────────────────────────────────── */
 function ProbabilityTable({ probabilityTableData }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+    <div className="table-wrap">
+      <table className="data-table">
         <thead>
-          <tr style={{ backgroundColor: '#465A33' }}>
-            <th className="px-4 py-3 text-left font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
-              Character
-            </th>
-            <th className="px-4 py-3 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
-              Frequency
-            </th>
-            <th className="px-4 py-3 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
-              P(X)
-            </th>
-            <th className="px-4 py-3 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
-              Range_low
-            </th>
-            <th className="px-4 py-3 text-right font-semibold" style={{ color: '#EDCE76', borderBottom: '2px solid #EDCE76' }}>
-              Range_high
-            </th>
+          <tr>
+            <th>Character</th>
+            <th className="text-right">Freq</th>
+            <th className="text-right">P(X)</th>
+            <th className="text-right">Range Low</th>
+            <th className="text-right">Range High</th>
           </tr>
         </thead>
         <tbody>
           {probabilityTableData.map((row, idx) => (
-            <tr
-              key={idx}
-              className="transition"
-              style={{ backgroundColor: idx % 2 === 0 ? '#FDF6E9' : '#F5EEDC' }}
-              style={{ borderBottom: '1px solid #EDCE76' }}
-            >
-              <td className="px-4 py-3">
-                <span className="font-mono font-semibold px-2 py-1 rounded" style={{ backgroundColor: '#EDCE76', color: '#465A33' }}>
-                  {row.character}
-                </span>
+            <tr key={idx}>
+              <td>
+                <span className="pill pill-accent">{row.character}</span>
               </td>
-              <td className="px-4 py-3 text-right">
-                {row.frequency}
-              </td>
-              <td className="px-4 py-3 text-right font-mono" style={{ color: '#465A33' }}>
+              <td className="text-right">{row.frequency}</td>
+              <td className="text-right" style={{ color: 'var(--text-accent)' }}>
                 {row.probability}
               </td>
-              <td className="px-4 py-3 text-right font-mono" style={{ color: '#465A33' }}>
-                {row.Range_low}
+              <td className="text-right">
+                <span className="pill pill-low">{row.Range_low}</span>
               </td>
-              <td className="px-4 py-3 text-right font-mono" style={{ color: '#465A33' }}>
-                {row.Range_high}
+              <td className="text-right">
+                <span className="pill pill-high">{row.Range_high}</span>
               </td>
             </tr>
           ))}
@@ -66,150 +86,154 @@ function ProbabilityTable({ probabilityTableData }) {
   );
 }
 
+/* ── Probability Chart ──────────────────────────────────── */
 function ProbabilityChart({ chartData }) {
   return (
-    <ResponsiveContainer width="100%" height={300}>
-      <BarChart data={chartData}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#EDCE76" />
-        <XAxis
-          dataKey="character"
-          tick={{ fontSize: 12, fill: '#465A33' }}
-        />
-        <YAxis
-          tick={{ fontSize: 12, fill: '#465A33' }}
-          label={{
-            value: 'Probability',
-            angle: -90,
-            position: 'insideLeft',
-            style: { fill: '#465A33' },
-          }}
-        />
-        <Tooltip
-          contentStyle={{
-            backgroundColor: '#465A33',
-            border: '2px solid #EDCE76',
-            borderRadius: '8px',
-            color: '#EDCE76',
-          }}
-          formatter={(value) => value.toFixed(6)}
-          labelStyle={{ color: '#EDCE76' }}
-        />
-        <Legend />
-        <Bar
-          dataKey="probability"
-          fill="#EDCE76"
-          name="P(X)"
-          radius={[8, 8, 0, 0]}
-        />
-      </BarChart>
-    </ResponsiveContainer>
+    <div>
+      <ResponsiveContainer width="100%" height={260}>
+        <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 8, left: -8 }}>
+          <CartesianGrid
+            stroke="rgba(255,255,255,0.05)"
+            strokeDasharray="3 3"
+            vertical={false}
+          />
+          <XAxis
+            dataKey="character"
+            tick={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, fill: '#666' }}
+            axisLine={{ stroke: '#2a2a2a' }}
+            tickLine={false}
+          />
+          <YAxis
+            tick={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, fill: '#666' }}
+            axisLine={{ stroke: '#2a2a2a' }}
+            tickLine={false}
+          />
+          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.03)' }} />
+          <Bar
+            dataKey="probability"
+            name="P(X)"
+            radius={[4, 4, 0, 0]}
+            maxBarSize={40}
+          >
+            {chartData.map((_, index) => (
+              <Cell key={index} fill={getChartColor(index)} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+
+      {/* Custom HTML legend */}
+      <div className="chart-legend">
+        {chartData.map((item, index) => (
+          <div key={index} className="chart-legend-item">
+            <div
+              className="chart-legend-swatch"
+              style={{ background: getChartColor(index) }}
+            />
+            {item.character}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
+/* ── Main Section ───────────────────────────────────────── */
 export default function ProbabilitySection({
   characters,
   probabilityTableData,
   chartData,
 }) {
   const [sortBy, setSortBy] = useState('default');
+  const [activeTab, setActiveTab] = useState('table');
 
-  // Function to sort data based on selected criteria
   const getSortedData = () => {
     const dataCopy = [...probabilityTableData];
-
     switch (sortBy) {
       case 'frequency':
-        return dataCopy.sort(
-          (a, b) => b.frequency - a.frequency
-        );
+        return dataCopy.sort((a, b) => b.frequency - a.frequency);
       case 'probability':
-        return dataCopy.sort(
-          (a, b) => parseFloat(b.probability) - parseFloat(a.probability)
-        );
+        return dataCopy.sort((a, b) => parseFloat(b.probability) - parseFloat(a.probability));
       case 'range_low':
-        return dataCopy.sort(
-          (a, b) => parseFloat(b.Range_low) - parseFloat(a.Range_low)
-        );
+        return dataCopy.sort((a, b) => parseFloat(b.Range_low) - parseFloat(a.Range_low));
       case 'range_high':
-        return dataCopy.sort(
-          (a, b) => parseFloat(b.Range_high) - parseFloat(a.Range_high)
-        );
+        return dataCopy.sort((a, b) => parseFloat(b.Range_high) - parseFloat(a.Range_high));
       default:
-        return dataCopy; // Keep original order
+        return dataCopy;
     }
   };
 
   const sortedData = getSortedData();
 
   return (
-    <div className="lg:col-span-2 space-y-8">
-      {/* Probability Table */}
-      <div 
-        className="rounded-sm shadow-lg p-6 animate-slide-in-right transition-smooth hover-lift"
-        style={{ 
-          background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
-          borderLeft: '4px solid #EDCE76',
-          animationDelay: '0.2s'
-        }}
-      >
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold transition-smooth" style={{ color: '#465A33' }}>
-            Distribusi Probabilitas
-          </h2>
+    <section className="section-gap animate-in animate-in-delay-2">
+      <div className="section-label">
+        ∑ Distribusi Probabilitas
+      </div>
 
-          {characters.length > 0 && (
-            <div className="flex items-center gap-3">
-              <label htmlFor="sort-select" className="text-sm font-semibold" style={{ color: '#465A33' }}>
-                Urutkan berdasarkan:
-              </label>
+      <div className="card">
+        {/* Tabs + Sort */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+          marginBottom: '1rem',
+        }}>
+          <div className="tab-group">
+            <button
+              id="tab-table-view"
+              className={`tab-btn ${activeTab === 'table' ? 'active' : ''}`}
+              onClick={() => setActiveTab('table')}
+            >
+              Table view
+            </button>
+            <button
+              id="tab-chart-view"
+              className={`tab-btn ${activeTab === 'chart' ? 'active' : ''}`}
+              onClick={() => setActiveTab('chart')}
+            >
+              Chart
+            </button>
+          </div>
+
+          {characters.length > 0 && activeTab === 'table' && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span className="small-metadata">Urutkan:</span>
               <select
                 id="sort-select"
+                className="select-input"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 border-2 rounded-sm font-medium focus:outline-none focus:ring-2 cursor-pointer transition-smooth"
-                style={{ 
-                  background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
-                  borderColor: '#EDCE76',
-                  color: '#465A33',
-                  '--tw-ring-color': '#EDCE76'
-                }}
               >
                 <option value="default">Default (A-Z)</option>
                 <option value="frequency">Frekuensi ↓</option>
                 <option value="probability">P(X) ↓</option>
-                <option value="range_low">Range_low ↓</option>
-                <option value="range_high">Range_high ↓</option>
+                <option value="range_low">Range Low ↓</option>
+                <option value="range_high">Range High ↓</option>
               </select>
             </div>
           )}
         </div>
 
+        {/* Content */}
         {characters.length > 0 ? (
-          <ProbabilityTable probabilityTableData={sortedData} />
+          activeTab === 'table'
+            ? <ProbabilityTable probabilityTableData={sortedData} />
+            : <ProbabilityChart chartData={chartData} />
         ) : (
-          <p className="text-center py-8 italic" style={{ color: '#465A33', opacity: 0.6 }}>
+          <p style={{
+            textAlign: 'center',
+            padding: '2rem 0',
+            color: 'var(--text-faint)',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '12px',
+          }}>
             Masukkan teks untuk menghitung probabilitas
           </p>
         )}
       </div>
-
-      {/* Probability Chart */}
-      {characters.length > 0 && (
-        <div 
-          className="rounded-sm shadow-lg p-6 animate-scale-in transition-smooth hover-lift"
-          style={{ 
-            background: 'linear-gradient(135deg, #FDF6E9 0%, #F5EEDC 100%)',
-            borderLeft: '4px solid #EDCE76',
-            animationDelay: '0.3s'
-          }}
-        >
-          <h2 className="text-xl font-semibold mb-4 transition-smooth" style={{ color: '#465A33' }}>
-            Visualisasi Probabilitas
-          </h2>
-
-          <ProbabilityChart chartData={chartData} />
-        </div>
-      )}
-    </div>
+    </section>
   );
 }
